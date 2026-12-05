@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(praktikumflow\.sql|README\.md)$">
+    Require all denied
+</FilesMatch>

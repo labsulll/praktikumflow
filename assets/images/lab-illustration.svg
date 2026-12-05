@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="520" y1="110" x2="930" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8E6FA" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#81B9E6" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#66D4E8" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#4F86D8" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="360" y1="440" x2="880" y2="615" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9D2EA" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#72A9D2" stop-opacity=".13"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 400 -490 0 750 150)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#68CFE3" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#68CFE3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="750" cy="185" r="470" fill="url(#halo)"/>
+  <path d="M470 86a20 20 0 0 1 20-20h407a20 20 0 0 1 20 20v315H470V86Z" fill="url(#glass)" stroke="#D8F0FF" stroke-opacity=".23"/>
+  <path d="M675 67v334M816 67v334M470 231h447" stroke="#D8F0FF" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M0 525h960" stroke="#BCE4F8" stroke-opacity=".12" stroke-width="2"/>
+
+  <path d="M350 432h570l-48 38H318l32-38Z" fill="url(#desk)" stroke="#D6F0FF" stroke-opacity=".3"/>
+  <path d="M364 470v144m500-144v144M497 470v144m231-144v144" stroke="#B9DFF3" stroke-opacity=".23" stroke-width="5"/>
+  <path d="m318 614 552 0" stroke="#D7F0FD" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
+
+  <g stroke="#DDF4FF" stroke-opacity=".55" stroke-width="3">
+    <rect x="395" y="300" width="157" height="116" rx="10" fill="#163E66" fill-opacity=".72"/>
+    <rect x="418" y="320" width="111" height="74" rx="5" fill="url(#screen)" stroke="none"/>
+    <path d="M474 416v18m-27 0h54"/>
+    <rect x="601" y="276" width="174" height="140" rx="11" fill="#163E66" fill-opacity=".8"/>
+    <rect x="626" y="299" width="124" height="91" rx="6" fill="url(#screen)" stroke="none"/>
+    <path d="M688 416v18m-29 0h58"/>
+    <rect x="816" y="312" width="118" height="104" rx="9" fill="#163E66" fill-opacity=".69"/>
+    <rect x="834" y="330" width="82" height="65" rx="5" fill="url(#screen)" stroke="none"/>
+    <path d="M875 416v17m-23 0h46"/>
+  </g>
+
+  <g fill="#D9F0FC" fill-opacity=".24">
+    <rect x="398" y="483" width="82" height="8" rx="4"/>
+    <rect x="613" y="483" width="96" height="8" rx="4"/>
+    <rect x="821" y="483" width="78" height="8" rx="4"/>
+    <rect x="408" y="500" width="61" height="5" rx="2.5"/>
+    <rect x="623" y="500" width="75" height="5" rx="2.5"/>
+    <rect x="830" y="500" width="58" height="5" rx="2.5"/>
+  </g>
+
+  <g stroke="#BCE3F8" stroke-opacity=".2" stroke-width="4">
+    <path d="M283 575v-68a22 22 0 0 1 22-22h40v76h-38a24 24 0 0 0-24 24v24"/>
+    <path d="M923 575v-68a22 22 0 0 0-22-22h-16v76h14a24 24 0 0 1 24 24v24"/>
+  </g>
+  <circle cx="300" cy="638" r="8" fill="#A9E5F0" fill-opacity=".55"/>
+  <circle cx="924" cy="638" r="8" fill="#A9E5F0" fill-opacity=".55"/>
+</svg>
