@@ -47,7 +47,7 @@ function handle_post(PDO $pdo): void
                     $stmt->execute([$name, $location ?: null]);
                 }
                 flash('success', 'Data gedung berhasil disimpan.');
-                redirect('labs');
+                redirect('labs', post_return_search('labs'));
 
             case 'delete_building':
                 require_role('admin');
@@ -57,7 +57,7 @@ function handle_post(PDO $pdo): void
                     throw new InvalidArgumentException('Data gedung tidak ditemukan.');
                 }
                 flash('success', 'Data gedung berhasil dihapus.');
-                redirect('labs');
+                redirect('labs', post_return_search('labs'));
 
             case 'save_facility':
                 require_role('admin');
@@ -78,7 +78,7 @@ function handle_post(PDO $pdo): void
                     $stmt->execute([$name]);
                 }
                 flash('success', 'Data fasilitas berhasil disimpan.');
-                redirect('labs');
+                redirect('labs', post_return_search('labs'));
 
             case 'delete_facility':
                 require_role('admin');
@@ -88,7 +88,7 @@ function handle_post(PDO $pdo): void
                     throw new InvalidArgumentException('Data fasilitas tidak ditemukan.');
                 }
                 flash('success', 'Data fasilitas berhasil dihapus.');
-                redirect('labs');
+                redirect('labs', post_return_search('labs'));
 
             case 'save_room':
                 require_role('admin');
@@ -130,7 +130,7 @@ function handle_post(PDO $pdo): void
                 }
                 $pdo->commit();
                 flash('success', 'Data ruangan berhasil disimpan.');
-                redirect('labs');
+                redirect('labs', post_return_search('labs'));
 
             case 'delete_room':
                 require_role('admin');
@@ -140,7 +140,7 @@ function handle_post(PDO $pdo): void
                     throw new InvalidArgumentException('Data ruangan tidak ditemukan.');
                 }
                 flash('success', 'Data ruangan berhasil dihapus.');
-                redirect('labs');
+                redirect('labs', post_return_search('labs'));
 
             case 'save_user':
                 require_role('admin');
@@ -177,7 +177,7 @@ function handle_post(PDO $pdo): void
                     $stmt->execute([$name, $npm, $className, $email, password_hash($password, PASSWORD_DEFAULT)]);
                 }
                 flash('success', 'Akun ketua asisten berhasil disimpan.');
-                redirect('users');
+                redirect('users', post_return_search('users'));
 
             case 'delete_user':
                 require_role('admin');
@@ -191,7 +191,7 @@ function handle_post(PDO $pdo): void
                     throw new InvalidArgumentException('Akun ketua asisten tidak ditemukan atau sudah ada di tempat sampah.');
                 }
                 flash('success', 'Akun dipindahkan ke tempat sampah. Data pemesanan dan laporan tetap tersimpan.');
-                redirect('users');
+                redirect('users', post_return_search('users'));
 
             case 'restore_user':
                 require_role('admin');
@@ -271,7 +271,8 @@ function handle_post(PDO $pdo): void
                 $pdo->commit();
                 flash('success', 'Akun ketua asisten berhasil dipulihkan.');
                 $returnPage = post_return_page('users');
-                redirect(in_array($returnPage, ['bookings', 'complaints'], true) ? $returnPage : 'users');
+                $destination = in_array($returnPage, ['bookings', 'complaints'], true) ? $returnPage : 'users';
+                redirect($destination, $destination === 'users' ? post_return_search('users') : []);
 
             case 'permanent_delete_user':
                 require_role('admin');
@@ -291,7 +292,7 @@ function handle_post(PDO $pdo): void
                 }
                 $pdo->commit();
                 flash('success', 'Akun dan seluruh pemesanan serta laporan terkait berhasil dihapus permanen.');
-                redirect('users');
+                redirect('users', post_return_search('users'));
 
             case 'save_semester':
                 require_role('admin');
@@ -326,7 +327,7 @@ function handle_post(PDO $pdo): void
                 }
                 $pdo->commit();
                 flash('success', 'Data semester berhasil disimpan.');
-                redirect('semesters');
+                redirect('semesters', post_return_search('semesters'));
 
             case 'delete_semester':
                 require_role('admin');
@@ -336,7 +337,7 @@ function handle_post(PDO $pdo): void
                     throw new InvalidArgumentException('Semester tidak ditemukan.');
                 }
                 flash('success', 'Semester berhasil dihapus.');
-                redirect('semesters');
+                redirect('semesters', post_return_search('semesters'));
 
             case 'save_booking':
                 require_role('ketua_asisten');
@@ -536,7 +537,8 @@ function handle_post(PDO $pdo): void
             $pdo->rollBack();
         }
         flash('error', $exception->getMessage());
-        redirect(post_return_page());
+        $returnPage = post_return_page();
+        redirect($returnPage, post_return_search($returnPage));
     } catch (PDOException $exception) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
@@ -547,6 +549,7 @@ function handle_post(PDO $pdo): void
             error_log($exception->__toString());
             flash('error', 'Terjadi kesalahan database. Periksa konfigurasi dan log PHP, lalu coba lagi.');
         }
-        redirect(post_return_page());
+        $returnPage = post_return_page();
+        redirect($returnPage, post_return_search($returnPage));
     }
 }

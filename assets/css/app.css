@@ -155,6 +155,8 @@ input[type=checkbox] { accent-color: #2874d0; }
 .form-actions { display: flex; gap: 8px; align-items: center; }
 .action-cell, .row-actions, .decision-actions { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .action-cell form, .row-actions form, .decision-actions form, .logout-form { display: inline-flex; margin: 0; }
+.search-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 9px; margin-bottom: 15px; }
+.search-controls label { display: grid; flex: 1 1 230px; gap: 7px; color: #53647a; font-size: 11px; font-weight: 600; }
 .text-button { padding: 0; border: 0; background: none; font-size: 11px; font-weight: 700; }
 .danger-text { color: #c24d4d; }
 .text-button:disabled { color: #a5afbb; cursor: not-allowed; }
@@ -262,6 +264,7 @@ input[type=checkbox] { accent-color: #2874d0; }
     .stat-card span { font-size: 9px; }
     .panel { padding: 15px 12px; }
     .form-grid { grid-template-columns: 1fr; }
+    .search-controls { align-items: stretch; }
     .field-full { grid-column: auto; }
     .booking-materials-heading { align-items: flex-start; }
     .booking-material-row { grid-template-columns: minmax(0, 1fr) minmax(112px, .7fr); gap: 8px; }

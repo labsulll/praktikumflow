@@ -20,9 +20,9 @@ function e(mixed $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function redirect(string $page = 'dashboard'): never
+function redirect(string $page = 'dashboard', array $query = []): never
 {
-    header('Location: index.php?page=' . rawurlencode($page));
+    header('Location: index.php?' . http_build_query(['page' => $page] + $query));
     exit;
 }
 
@@ -192,6 +192,48 @@ function query_integer(string $key): ?int
 
     $integer = filter_var($value, FILTER_VALIDATE_INT);
     return $integer === false ? null : (int) $integer;
+}
+
+function query_text(string $key, int $maxLength = 100): string
+{
+    $value = $_GET[$key] ?? null;
+    if (!is_string($value)) {
+        return '';
+    }
+
+    return mb_substr(trim($value), 0, $maxLength);
+}
+
+function query_like_pattern(string $value): string
+{
+    return '%' . strtr($value, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+}
+
+function post_return_search(string $page): array
+{
+    $allowedKeys = match ($page) {
+        'labs' => ['building_search', 'room_search', 'facility_search'],
+        'semesters' => ['semester_search'],
+        'users' => ['user_search', 'trash_search'],
+        default => [],
+    };
+    $rawQuery = $_POST['return_search'] ?? null;
+    if (!is_string($rawQuery) || $rawQuery === '' || strlen($rawQuery) > 1024) {
+        return [];
+    }
+
+    parse_str($rawQuery, $values);
+    $filters = [];
+    foreach ($allowedKeys as $key) {
+        if (isset($values[$key]) && is_string($values[$key])) {
+            $value = mb_substr(trim($values[$key]), 0, 100);
+            if ($value !== '') {
+                $filters[$key] = $value;
+            }
+        }
+    }
+
+    return $filters;
 }
 
 function post_return_page(string $default = 'dashboard'): string
